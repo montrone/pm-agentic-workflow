@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Archived drafts
+_archive/
+**/_archive/
+
+# Scratch work
+work/scratch/

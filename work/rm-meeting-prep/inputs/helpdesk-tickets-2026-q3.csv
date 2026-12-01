@@ -1,0 +1,31 @@
+ticket_id,opened,channel,category,requester_role,subject,description,resolution,hours_to_resolve
+HD-24011,2026-07-02,Portal,Access,Associate RM,Core export garbled,"Core system export for client Harbourline Logistics opens with merged columns in Excel. Need balances for review pack tomorrow. - Marcus Tate","Advised to use 'Export as CSV (legacy)' option and Text to Columns",6
+HD-24019,2026-07-03,Email,Reporting,Associate RM,Treasury usage report request,"Requesting treasury usage report for acct 4417-882-019 for client meeting Thursday. Who do I ask?","Routed to Treasury Ops queue",30
+HD-24033,2026-07-07,Phone,Access,Senior RM,Can't see TM portal,"Lost access to treasury management portal after password reset. Have client review at 2pm. Dana Reyes x4471","Access restored",3
+HD-24040,2026-07-09,Portal,Data,Associate RM,Credit limit doesn't match,"Line of credit limit in CRM shows 2.5M but credit platform shows 3M for Northfield Foods. Which is right?","Credit platform is system of record. CRM field not synced since May",26
+HD-24052,2026-07-11,Portal,Reporting,Associate RM,Treasury report delayed,"Requested treasury report Monday, still waiting Wednesday. Meeting is tomorrow.","Report delivered",48
+HD-24058,2026-07-14,Email,Other,Senior RM,Call notes missing,"Treasury officer met client last month but I can't find notes in CRM. Where do TO notes live?","TO notes kept in TM portal activity log, not CRM. Sent instructions",20
+HD-24071,2026-07-16,Portal,Access,Associate RM,Core export garbled,"Export from core system again has merged columns. Same issue as last time.","Advised legacy CSV option again",4
+HD-24077,2026-07-18,Portal,Reporting,Associate RM,Treasury usage report request,"Need FX trade counts last 90 days for 3 clients for review packs next week.","Routed to Treasury Ops queue",41
+HD-24085,2026-07-21,Phone,Data,Senior RM,Stale exposure number,"Loan exposure in my prep pack was last quarter's figure. Client corrected me in the meeting. Embarrassing. Priya asked me to log it.","Explained pack was copied from prior quarter; no system fault",8
+HD-24090,2026-07-23,Portal,Training,Associate RM,Where is covenant data,"New to team. Which system holds covenant status for commercial loans?","Pointed to credit platform > Open items",2
+HD-24102,2026-07-28,Portal,Reporting,Associate RM,Treasury report delayed,"Still waiting on treasury report requested 2 days ago for client Calder Engineering.","Report delivered",52
+HD-24110,2026-07-30,Email,Access,Associate RM,Shared drive permissions,"Can't open last quarter's prep packs on shared drive after team folder move.","Permissions re-applied",5
+HD-24118,2026-08-04,Portal,Access,Associate RM,Core export garbled,"Merged columns in core export. Is there a fix coming?","Known issue; legacy CSV workaround",4
+HD-24126,2026-08-06,Portal,Data,Associate RM,Credit limit doesn't match,"Pack shows old LOC limit for client. RM caught it this morning. Limit was increased in May. - M. Tate","CRM field not synced; corrected manually",22
+HD-24131,2026-08-08,Portal,Reporting,Senior RM,Treasury usage report request,"Please send payments volume MTD for acct 7782-115-340.","Routed to Treasury Ops queue",35
+HD-24140,2026-08-12,Phone,Other,Senior RM,Meeting prep taking too long,"Not really a ticket. Prep for each review takes me half a day across 5 systems. Is there any tool for this?","Closed - not an IT issue",1
+HD-24148,2026-08-14,Portal,Reporting,Associate RM,Treasury report delayed,"Treasury report for review pack not received after 3 days.","Report delivered",71
+HD-24155,2026-08-18,Portal,Access,Associate RM,Core export garbled,"Core export broken again, columns merged.","Legacy CSV workaround",3
+HD-24163,2026-08-20,Email,Data,Senior RM,Call notes missing,"Client said they told our treasury officer about a new FX need. Nothing in CRM. Where are TO notes?","Directed to TM portal activity log",18
+HD-24170,2026-08-25,Portal,Training,Associate RM,Which balance to use,"Ledger vs available balance for review pack - which one do RMs want?","Referred to RM; no standard defined",6
+HD-24178,2026-08-27,Portal,Reporting,Associate RM,Treasury usage report request,"FX notional last 90 days for 2 clients please.","Routed to Treasury Ops queue",39
+HD-24185,2026-09-01,Portal,Access,Associate RM,Core export garbled,"Same merged column export problem.","Legacy CSV workaround",4
+HD-24192,2026-09-03,Portal,Reporting,Associate RM,Treasury report delayed,"Waiting 2 days for treasury usage report.","Report delivered",50
+HD-24199,2026-09-08,Phone,Access,Senior RM,Can't see TM portal,"TM portal locked me out before client call. Need it in 30 min.","Access restored",1
+HD-24207,2026-09-10,Portal,Data,Associate RM,Credit limit doesn't match,"Facility amount in CRM differs from credit platform for Calder Engineering.","CRM field not synced; corrected manually",24
+HD-24214,2026-09-15,Portal,Reporting,Associate RM,Treasury usage report request,"Need treasury usage summary for 4 clients for next week's reviews.","Routed to Treasury Ops queue",44
+HD-24221,2026-09-17,Email,Other,Associate RM,Pack template outdated,"The review pack template on shared drive still has the old product list.","Template owner notified",72
+HD-24229,2026-09-22,Portal,Reporting,Associate RM,Treasury report delayed,"Treasury report still not here after 3 days.","Report delivered",68
+HD-24236,2026-09-24,Portal,Access,Associate RM,Core export garbled,"Export columns merged again.","Legacy CSV workaround",3
+HD-24243,2026-09-29,Phone,Data,Senior RM,Stale exposure number,"Exposure in pack didn't include new asset finance drawdown from last week.","Pack built from prior export; no system fault",10

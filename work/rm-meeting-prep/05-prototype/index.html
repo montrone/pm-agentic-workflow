@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RM Meeting Prep – Prototype</title>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5b6675;
+    --line: #d9dee5;
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --brand: #1f3a5f;
+    --brand-soft: #e6edf6;
+    --warn-bg: #fff4d6;
+    --warn-ink: #6b4a00;
+    --warn-line: #e3b73f;
+    --bad-bg: #fde8e8;
+    --bad-ink: #8a1c1c;
+    --bad-line: #d98a8a;
+    --proto: #5a2d82;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .proto-bar {
+    background: var(--proto); color: #fff; padding: 8px 16px;
+    font-size: 14px; text-align: center;
+  }
+  .proto-bar strong { letter-spacing: .06em; }
+  header.app {
+    background: var(--brand); color: #fff; padding: 12px 16px;
+    display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: center;
+  }
+  header.app h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header.app .user { font-size: 14px; opacity: .9; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px 20px; margin-bottom: 16px;
+  }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  h3 { font-size: 16px; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  label.search-label { font-weight: 600; display: block; margin-bottom: 6px; }
+  input[type=search] {
+    width: 100%; max-width: 520px; padding: 10px 12px; font-size: 16px;
+    border: 1px solid #aeb8c4; border-radius: 6px;
+  }
+  input[type=search]:focus, button:focus-visible, .result:focus-visible {
+    outline: 3px solid #7aa7e0; outline-offset: 1px;
+  }
+  .results { list-style: none; margin: 12px 0 0; padding: 0; max-width: 520px; }
+  .result {
+    display: block; width: 100%; text-align: left; background: #fff;
+    border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+    margin-bottom: 8px; cursor: pointer; font: inherit; color: inherit;
+  }
+  .result:hover { background: var(--brand-soft); }
+  .result .id { color: var(--muted); font-size: 14px; }
+  .empty { margin-top: 12px; font-weight: 600; }
+  .hint { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  button.btn {
+    font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 6px;
+    border: 1px solid var(--brand); background: var(--brand); color: #fff; cursor: pointer;
+  }
+  button.btn.secondary { background: #fff; color: var(--brand); }
+  button.btn:hover { filter: brightness(1.1); }
+
+  .view-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; }
+  .view-head .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .banner {
+    background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line);
+    border-left-width: 6px; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .banner strong { display: block; margin-bottom: 4px; }
+  .banner ul { margin: 0; padding-left: 20px; }
+
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: grid; grid-template-columns: 1.4fr 1.1fr 1.6fr; gap: 4px 20px;
+    padding: 10px 0; border-top: 1px solid var(--line); align-items: start;
+  }
+  .row.head {
+    border-top: 0; padding-top: 0; font-size: 13px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .row .label { font-weight: 600; }
+  .row .label small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .amount { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; }
+  .src { font-size: 14px; }
+  .src .asof { color: var(--muted); display: block; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: 600; border-radius: 4px;
+    padding: 2px 8px; margin-top: 4px; border: 1px solid;
+  }
+  .tag.stale { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+  .tag.na { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); }
+  .tag.status { background: var(--brand-soft); color: var(--brand); border-color: #b9c9de; margin-top: 0; margin-left: 6px; }
+  .none { padding: 10px 0; border-top: 1px solid var(--line); font-style: italic; color: var(--muted); }
+
+  /* pack: one-page document */
+  .paper {
+    background: #fff; border: 1px solid #b9c1cc; box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    max-width: 820px; margin: 0 auto; padding: 28px 32px; position: relative; font-size: 14px;
+  }
+  .paper .wm {
+    position: absolute; top: 10px; right: 14px; color: var(--proto); font-weight: 700;
+    font-size: 12px; letter-spacing: .08em; border: 1px solid var(--proto); padding: 2px 8px; border-radius: 4px;
+  }
+  .paper h2 { font-size: 20px; margin-right: 150px; }
+  .paper h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--brand);
+    border-bottom: 2px solid var(--brand); padding-bottom: 2px; margin: 16px 0 4px;
+  }
+  .paper table { width: 100%; border-collapse: collapse; }
+  .paper th, .paper td { text-align: left; padding: 4px 6px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13px; }
+  .paper th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .paper td.num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .paper .flagbox { background: var(--warn-bg); border: 1px solid var(--warn-line); padding: 8px 12px; border-radius: 4px; margin: 12px 0 0; color: var(--warn-ink); }
+  .paper .flagbox ul { margin: 4px 0 0; padding-left: 18px; }
+  .paper .ok { margin: 12px 0 0; color: var(--muted); }
+  .paper .blank { border: 1px dashed #9aa5b3; border-radius: 4px; height: 64px; margin-top: 4px; }
+  .paper .foot { margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .paper-wrap { overflow-x: auto; }
+
+  footer.note { text-align: center; font-size: 13px; color: var(--muted); padding: 0 16px 24px; }
+
+  @media (max-width: 720px) {
+    main { padding: 14px 12px 40px; }
+    .card { padding: 14px; }
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    .row.head { display: none; }
+    .paper { padding: 18px 14px; min-width: 600px; }
+    .actions button { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-bar" role="note">
+  <strong>PROTOTYPE</strong> · All clients, people and numbers are fictional · Not connected to any bank system
+</div>
+<header class="app">
+  <h1>RM client-meeting prep</h1>
+  <div class="user">Signed in as Dana Whitfield (RM, Commercial Banking – Mid-Market) · prototype clock: Wed 21 Oct 2026, 09:30</div>
+</header>
+
+<main id="app"></main>
+
+<footer class="note">Prototype for the PRD at work/rm-meeting-prep/03-prd.md (US-01 to US-07). Numbers only; nothing here is generated text about a client.</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Prototype clock is fixed so the stale demo behaves the same on any day.
+  var NOW = "2026-10-21T09:30";
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  var CORE = "Core system", TREAS = "Treasury portal", CREDIT = "Credit platform";
+
+  // kind: money (USD, to the cent) or count. value null = missing/source did not respond.
+  var CLIENTS = [
+    {
+      id: "MM-10482", name: "Harbourline Logistics Ltd", assigned: true,
+      balances: [
+        { label: "Current account ···4417", kind: "money", value: 1248300.42, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" },
+        { label: "Deposit account ···5530", kind: "money", value: 640000.00, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" },
+        { label: "Currency account (EUR→USD) ···7782", kind: "money", value: 212945.10, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" }
+      ],
+      loans: [
+        { label: "Term loan TL-2291", kind: "money", value: 3150000.00, src: CORE, field: "Outstanding principal", asof: "2026-10-21T09:14" },
+        { label: "Asset finance AF-0870", kind: "money", value: 925400.75, src: CORE, field: "Outstanding principal", asof: "2026-10-21T09:14" }
+      ],
+      treasury: [
+        { label: "FX trades, last 90 days (count)", kind: "count", value: 38, src: TREAS, field: "Treasury usage summary › FX trade count", asof: "2026-10-21T07:00" },
+        { label: "FX notional, last 90 days", kind: "money", value: 4720000.00, src: TREAS, field: "Treasury usage summary › FX notional", asof: "2026-10-21T07:00" },
+        { label: "Payments volume, month to date", kind: "money", value: 1893250.60, src: TREAS, field: "Treasury usage summary › Payments MTD", asof: "2026-10-21T07:00" }
+      ],
+      credit: [
+        { label: "Facility renewal", kind: "money", value: 3500000.00, status: "In review", src: CREDIT, field: "Open items › Facility renewal", asof: "2026-10-21T08:30" },
+        { label: "Limit increase request", kind: "money", value: 750000.00, status: "Awaiting documents", src: CREDIT, field: "Open items › Limit increase", asof: "2026-10-19T16:45" }
+      ]
+    },
+    {
+      id: "MM-10517", name: "Northfield Precision Engineering", assigned: true,
+      balances: [
+        { label: "Current account ···2096", kind: "money", value: 482615.33, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" },
+        { label: "Deposit account ···6104", kind: "money", value: 300000.00, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" }
+      ],
+      loans: [
+        { label: "Term loan TL-1984", kind: "money", value: 1780500.00, src: CORE, field: "Outstanding principal", asof: "2026-10-21T09:14" }
+      ],
+      treasury: [
+        { label: "FX trades, last 90 days (count)", kind: "count", value: null, reason: "Treasury portal did not respond", src: TREAS, field: "Treasury usage summary › FX trade count", asof: null },
+        { label: "FX notional, last 90 days", kind: "money", value: null, reason: "Treasury portal did not respond", src: TREAS, field: "Treasury usage summary › FX notional", asof: null },
+        { label: "Payments volume, month to date", kind: "money", value: null, reason: "Treasury portal did not respond", src: TREAS, field: "Treasury usage summary › Payments MTD", asof: null }
+      ],
+      credit: []
+    },
+    {
+      id: "MM-10633", name: "Calder & Wren Foods", assigned: true,
+      balances: [
+        { label: "Current account ···3358", kind: "money", value: 905120.88, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" },
+        { label: "Deposit account ···8821", kind: "money", value: 450000.00, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" },
+        { label: "Payroll account ···9040", kind: "money", value: 118774.19, src: CORE, field: "Ledger balance", asof: "2026-10-21T09:14" }
+      ],
+      loans: [],
+      treasury: [
+        { label: "FX trades, last 90 days (count)", kind: "count", value: 12, src: TREAS, field: "Treasury usage summary › FX trade count", asof: "2026-10-21T07:00" },
+        { label: "FX notional, last 90 days", kind: "money", value: 1260000.00, src: TREAS, field: "Treasury usage summary › FX notional", asof: "2026-10-21T07:00" },
+        { label: "Payments volume, month to date", kind: "money", value: 742310.45, src: TREAS, field: "Treasury usage summary › Payments MTD", asof: "2026-10-21T07:00" }
+      ],
+      credit: [
+        { label: "Overdraft review", kind: "money", value: 250000.00, status: "Open", src: CREDIT, field: "Open items › Overdraft review", asof: "2026-10-21T08:30" }
+      ]
+    },
+    // Not assigned to the logged-in RM: must never appear in search results (US-01).
+    {
+      id: "MM-10790", name: "Meridian Packaging Group", assigned: false,
+      balances: [], loans: [], treasury: [], credit: []
+    }
+  ];
+
+  var SECTIONS = [
+    { key: "balances", title: "Account balances", empty: "No accounts on record" },
+    { key: "loans", title: "Loan exposure", empty: "No loans on record" },
+    { key: "treasury", title: "Treasury usage", empty: "No treasury usage on record" },
+    { key: "credit", title: "Open credit items", empty: "No open credit items" }
+  ];
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function parts(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(iso);
+    return { y: +m[1], mo: +m[2], d: +m[3], h: m[4], mi: m[5] };
+  }
+  function fmtTime(iso) {
+    var p = parts(iso);
+    return p.d + " " + MONTHS[p.mo - 1] + " " + p.y + ", " + p.h + ":" + p.mi;
+  }
+  function fmtValue(it) {
+    if (it.kind === "count") return String(it.value);
+    return "$" + it.value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  // Whole business days (Mon–Fri) elapsed between the as-of date and the prototype clock.
+  function businessDaysOld(iso) {
+    var a = parts(iso), n = parts(NOW);
+    var d = new Date(Date.UTC(a.y, a.mo - 1, a.d));
+    var end = Date.UTC(n.y, n.mo - 1, n.d);
+    var count = 0;
+    while (d.getTime() < end) {
+      d = new Date(d.getTime() + 86400000);
+      var wd = d.getUTCDay();
+      if (wd !== 0 && wd !== 6) count++;
+    }
+    return count;
+  }
+  // US-06: stale = more than 1 business day old; missing = no value.
+  function state(it) {
+    if (it.value === null || it.asof === null) return "na";
+    return businessDaysOld(it.asof) > 1 ? "stale" : "ok";
+  }
+  function latestAsOf(c) {
+    var latest = null;
+    SECTIONS.forEach(function (s) {
+      c[s.key].forEach(function (it) {
+        if (it.asof && (latest === null || it.asof > latest)) latest = it.asof;
+      });
+    });
+    return latest;
+  }
+  function flagged(c) {
+    var out = [];
+    SECTIONS.forEach(function (s) {
+      c[s.key].forEach(function (it) {
+        var st = state(it);
+        if (st !== "ok") out.push({ section: s.title, it: it, st: st });
+      });
+    });
+    return out;
+  }
+  function flagSummary(list) {
+    var stale = list.filter(function (f) { return f.st === "stale"; }).length;
+    var na = list.length - stale;
+    var bits = [];
+    if (stale) bits.push(stale + (stale === 1 ? " number stale" : " numbers stale"));
+    if (na) bits.push(na + " not available");
+    return bits.join(", ");
+  }
+  function flagLine(f) {
+    var base = esc(f.section) + ": " + esc(f.it.label);
+    return f.st === "stale"
+      ? base + " (Stale: last updated " + fmtTime(f.it.asof) + ")"
+      : base + " (Not available: " + esc(f.it.reason || "source did not respond") + ")";
+  }
+  function tagFor(it) {
+    var st = state(it);
+    if (st === "stale") return '<span class="tag stale">Stale: last updated ' + fmtTime(it.asof) + '</span>';
+    if (st === "na") return '<span class="tag na">Not available</span>';
+    return "";
+  }
+
+  // ---------- views ----------
+  var app = document.getElementById("app");
+  var current = null;
+
+  function renderSearch(query) {
+    query = query || "";
+    app.innerHTML =
+      '<section class="card">' +
+        '<h2>Find a client</h2>' +
+        '<p class="muted">Search the clients assigned to you by name or client ID.</p>' +
+        '<label class="search-label" for="q">Client search</label>' +
+        '<input id="q" type="search" autocomplete="off" placeholder="e.g. Harbourline" value="' + esc(query) + '">' +
+        '<div id="results" aria-live="polite"></div>' +
+        '<p class="hint">Prototype hint: try “Harbourline”, “Northfield” or “Calder”. “Meridian” is a fictional client not assigned to this RM.</p>' +
+      '</section>';
+    var q = document.getElementById("q");
+    q.addEventListener("input", function () { showResults(q.value); });
+    showResults(query);
+    q.focus();
+    q.setSelectionRange(q.value.length, q.value.length);
+  }
+
+  function showResults(raw) {
+    var box = document.getElementById("results");
+    var term = raw.trim().toLowerCase();
+    if (!term) { box.innerHTML = ""; return; }
+    // US-01: only assigned clients are ever matched, so an unassigned client looks like no match.
+    var hits = CLIENTS.filter(function (c) {
+      return c.assigned && (c.name.toLowerCase().indexOf(term) !== -1 || c.id.toLowerCase().indexOf(term) !== -1);
+    });
+    if (!hits.length) { box.innerHTML = '<p class="empty">No clients found</p>'; return; }
+    box.innerHTML = '<ul class="results">' + hits.map(function (c) {
+      return '<li><button type="button" class="result" data-id="' + esc(c.id) + '">' +
+        esc(c.name) + ' <span class="id">· ' + esc(c.id) + '</span></button></li>';
+    }).join("") + '</ul>';
+    Array.prototype.forEach.call(box.querySelectorAll(".result"), function (b) {
+      b.addEventListener("click", function () { openClient(b.getAttribute("data-id")); });
+    });
+  }
+
+  function rowHtml(it, withStatus) {
+    var st = state(it);
+    var amount = st === "na"
+      ? '<span class="amount">Not available</span><br><span class="muted">' + esc(it.reason || "Source did not respond") + '</span>'
+      : '<span class="amount">' + fmtValue(it) + '</span>' +
+        (withStatus && it.status ? '<span class="tag status">' + esc(it.status) + '</span>' : "") +
+        (tagFor(it) ? '<br>' + tagFor(it) : "");
+    var asof = it.asof ? 'As of ' + fmtTime(it.asof) : 'As of: not read';
+    return '<li class="row">' +
+      '<div class="label">' + esc(it.label) + '</div>' +
+      '<div>' + amount + '</div>' +
+      '<div class="src"><strong>' + esc(it.src) + '</strong> · ' + esc(it.field) +
+        '<span class="asof">' + asof + '</span></div>' +
+      '</li>';
+  }
+
+  function openClient(id) {
+    current = CLIENTS.filter(function (c) { return c.id === id && c.assigned; })[0];
+    if (!current) { renderSearch(); return; }
+    renderView();
+  }
+
+  function renderView() {
+    var c = current, list = flagged(c);
+    var html =
+      '<section class="card"><div class="view-head"><div>' +
+        '<h2>' + esc(c.name) + '</h2>' +
+        '<div class="meta muted"><span>Client ID: <strong>' + esc(c.id) + '</strong></span>' +
+        '<span>Most recent number as of: <strong>' + fmtTime(latestAsOf(c)) + '</strong></span></div>' +
+      '</div><div class="actions">' +
+        '<button class="btn secondary" id="back" type="button">← New search</button>' +
+        '<button class="btn" id="build" type="button">Build pack</button>' +
+      '</div></div></section>';
+
+    if (list.length) {
+      html += '<div class="banner" role="status"><strong>' + flagSummary(list) + '</strong><ul>' +
+        list.map(function (f) { return '<li>' + flagLine(f) + '</li>'; }).join("") + '</ul></div>';
+    }
+
+    SECTIONS.forEach(function (s) {
+      var items = c[s.key];
+      html += '<section class="card"><h3>' + s.title + '</h3>';
+      if (!items.length) {
+        html += '<div class="none">' + s.empty + '</div>';
+      } else {
+        html += '<ul class="rows"><li class="row head"><div>Item</div><div>Amount</div><div>Source · as-of time</div></li>' +
+          items.map(function (it) { return rowHtml(it, s.key === "credit"); }).join("") + '</ul>';
+      }
+      html += '</section>';
+    });
+
+    app.innerHTML = html;
+    document.getElementById("back").addEventListener("click", function () { renderSearch(); });
+    document.getElementById("build").addEventListener("click", renderPack);
+    window.scrollTo(0, 0);
+  }
+
+  // US-07: one-page pack, built from the same data as the view. No narrative text.
+  function packTable(s, c) {
+    var items = c[s.key];
+    var h = '<h3>' + s.title + '</h3>';
+    if (!items.length) return h + '<p class="muted" style="margin:4px 0">' + s.empty + '</p>';
+    h += '<table><thead><tr><th>Item</th><th>Amount</th><th>Source</th><th>As of</th></tr></thead><tbody>';
+    items.forEach(function (it) {
+      var st = state(it);
+      var amt = st === "na" ? "Not available" : fmtValue(it) + (s.key === "credit" && it.status ? " (" + esc(it.status) + ")" : "");
+      var flag = st === "stale" ? " <strong>Stale: last updated " + fmtTime(it.asof) + "</strong>" : "";
+      h += '<tr><td>' + esc(it.label) + '</td><td class="num">' + amt + '</td>' +
+        '<td>' + esc(it.src) + ' · ' + esc(it.field) + '</td>' +
+        '<td>' + (it.asof ? fmtTime(it.asof) : "Not read") + flag + '</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  function renderPack() {
+    var c = current, list = flagged(c);
+    var html =
+      '<div class="actions" style="margin-bottom:12px;justify-content:space-between">' +
+        '<button class="btn secondary" id="backview" type="button">← Back to numbers</button>' +
+      '</div><div class="paper-wrap"><article class="paper">' +
+      '<span class="wm">PROTOTYPE · FICTIONAL DATA</span>' +
+      '<h2>Client review pack: ' + esc(c.name) + '</h2>' +
+      '<div class="muted">Client ID ' + esc(c.id) + ' · Pack built ' + fmtTime(NOW) + ' · RM: Dana Whitfield</div>';
+
+    html += list.length
+      ? '<div class="flagbox"><strong>' + flagSummary(list) + '</strong><ul>' +
+          list.map(function (f) { return '<li>' + flagLine(f) + '</li>'; }).join("") + '</ul></div>'
+      : '<p class="ok">All numbers current.</p>';
+
+    SECTIONS.forEach(function (s) { html += packTable(s, c); });
+
+    html += '<h3>Notes</h3><div class="blank"></div>' +
+      '<h3>Talking points</h3><div class="blank"></div>' +
+      '<p class="foot">Numbers read from source systems at the as-of times shown. No narrative, summary or product suggestion is included; notes and talking points are for the RM to complete.</p>' +
+      '</article></div>';
+
+    app.innerHTML = html;
+    document.getElementById("backview").addEventListener("click", renderView);
+    window.scrollTo(0, 0);
+  }
+
+  renderSearch();
+})();
+</script>
+</body>
+</html>
