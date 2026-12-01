@@ -11,26 +11,26 @@ It is built for coaching: each skill encodes a practice I want PMs to adopt (evi
 ```mermaid
 flowchart LR
     subgraph Discover
-    A[Interviews & notes] --> B[/discovery-synthesis/]
-    T[Support tickets] --> TI[/support-ticket-insights/]
+    A["Interviews & notes"] --> B["discovery-synthesis"]
+    T["Support tickets"] --> TI["support-ticket-insights"]
     TI --> B
-    B -.-> P[/synthetic-persona-panel/<br>hypotheses only]
+    B -.-> P["synthetic-persona-panel<br>(hypotheses only)"]
     end
     subgraph Define
-    B -->|PM review| C[/product-brief/]
-    C -->|PM approves problem,<br>metric, kill criteria| D[/prd-writer/]
-    D --> E[/requirements-review/<br>reviewer agent]
+    B -->|"PM review"| C["product-brief"]
+    C -->|"PM approves problem,<br>metric, kill criteria"| D["prd-writer"]
+    D --> E["requirements-review<br>(reviewer agent)"]
     end
     subgraph Validate
-    E -->|PM accepts fixes| F[Prototype]
-    F --> G[/prototype-critique/<br>critic agent]
-    P -.personas.-> G
-    G --> H[Real user testing]
+    E -->|"PM accepts fixes"| F["Prototype"]
+    F --> G["prototype-critique<br>(critic agent)"]
+    P -.->|"personas"| G
+    G --> H["Real user testing"]
     end
     subgraph Launch
-    H --> R[/release-artifacts/]
+    H --> R["release-artifacts"]
     end
-    E -.measured by.-> I[/review-evals/]
+    E -.->|"measured by"| I["review-evals"]
 ```
 
 | Command | What it does | Output |
